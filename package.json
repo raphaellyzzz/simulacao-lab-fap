@@ -1,0 +1,25 @@
+{
+  "name": "simulacao-lab-fap",
+  "version": "1.0.0",
+  "description": "Primeiro Faça a criação de uma repositório no github e clone o repositório no seu local.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/raphaellyzzz/simulacao-lab-fap.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/raphaellyzzz/simulacao-lab-fap/issues"
+  },
+  "homepage": "https://github.com/raphaellyzzz/simulacao-lab-fap#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3"
+  }
+}
