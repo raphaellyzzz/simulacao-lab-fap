@@ -4,6 +4,8 @@
   "description": "Primeiro Faça a criação de uma repositório no github e clone o repositório no seu local.",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {

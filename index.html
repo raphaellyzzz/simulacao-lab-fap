@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel de Controle de Acesso de Laboratório</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">+</div>
+      <div class="brand-text">
+        <h1>Controle de Acesso — Laboratório</h1>
+        <p>Autenticação JWT · Rotas protegidas</p>
+      </div>
+    </div>
+    <div class="session-badge" id="sessionBadge">
+      <span class="badge-dot" id="badgeDot"></span>
+      <span id="badgeText">Sem sessão ativa</span>
+    </div>
+  </header>
+
+  <main class="grid">
+
+    <div class="col">
+      <section class="card">
+        <div class="card-head">
+          <span class="card-tag">01</span>
+          <div>
+            <h2>Autenticação</h2>
+            <p class="card-sub">Gera um token JWT válido por 1 hora</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="roleInput">Função</label>
+          <select id="roleInput">
+            <option value="monitor" selected>monitor</option>
+            <option value="tecnico">técnico</option>
+            <option value="administrador">administrador</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" id="btnLogin">Gerar token de acesso</button>
+
+        <div class="token-box" id="tokenBox">
+          <span class="token-empty">Nenhum token gerado ainda.</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="card-tag">02</span>
+          <div>
+            <h2>Acesso aos Relatórios</h2>
+            <p class="card-sub">Rota protegida por middleware JWT</p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" id="btnRelatorios" disabled>Consultar /relatorios</button>
+          <button class="btn btn-outline" id="btnLogout" disabled>Encerrar sessão</button>
+        </div>
+
+        <div class="status-row">
+          <span class="status-label">Último status</span>
+          <span class="status-pill" id="statusPill">—</span>
+        </div>
+      </section>
+
+      <section class="card card-config">
+        <div class="card-head">
+          <span class="card-tag">CFG</span>
+          <div>
+            <h2>Endpoint da API</h2>
+          </div>
+        </div>
+        <div class="field field-inline">
+          <label for="apiBaseInput">URL base</label>
+          <input id="apiBaseInput" type="text" value="http://localhost:3000" spellcheck="false" autocomplete="off">
+        </div>
+      </section>
+
+    </div>
+
+    <div class="col col-log">
+      <section class="card card-log">
+        <div class="card-head">
+          <span class="card-tag">LOG</span>
+          <div>
+            <h2>Registro de Atividade</h2>
+            <p class="card-sub">Requisições, respostas e erros em tempo real</p>
+          </div>
+          <button class="btn-mini" id="btnClearLog">Limpar</button>
+        </div>
+        <div class="log-list" id="logList"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="footbar">
+    <span>Sistema de Controle de Acesso Laboratorial</span>
+    <span id="clock">--:--:--</span>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
