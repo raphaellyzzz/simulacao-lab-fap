@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/raphaellyzzz/simulacao-lab-fap#readme",
   "dependencies": {
+    "cors": "^2.8.6",
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3"
   }
